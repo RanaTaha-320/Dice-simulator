@@ -1,0 +1,7 @@
+Dynamic ASCII Rendering: Uses Python's native zip() function to pair and print multidimensional string arrays row-by-row, rendering two fully detailed 3D-styled dice faces side-by-side.
+
+Algorithmic Randomization: Leverages the random.randint(1, 6) generator to produce uniform probability distributions across both independent die objects.
+
+Session State Tracking: Calculates real-time running metrics throughout the active runtime loop, processing total roll count, peak roll value (max()), and floating-point cumulative averages (total_sum / roll_count).
+
+Context-Aware Feedback Maps: Uses dictionary-based mapping (.get()) to inject historic dice-game terminology natively when rolling special values (e.g., totals of 2, 7, 11, or 12).
