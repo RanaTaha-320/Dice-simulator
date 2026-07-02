@@ -1,0 +1,74 @@
+import random
+
+def roll_dice():
+    die1 = random.randint(1, 6)
+    die2 = random.randint(1, 6)
+    return die1, die2
+
+def display_dice(die1, die2):
+    faces = {
+        1: ["┌─────────┐", "│         │", "│    ●    │", "│         │", "└─────────┘"],
+        2: ["┌─────────┐", "│  ●      │", "│         │", "│      ●  │", "└─────────┘"],
+        3: ["┌─────────┐", "│  ●      │", "│    ●    │", "│      ●  │", "└─────────┘"],
+        4: ["┌─────────┐", "│  ●   ●  │", "│         │", "│  ●   ●  │", "└─────────┘"],
+        5: ["┌─────────┐", "│  ●   ●  │", "│    ●    │", "│  ●   ●  │", "└─────────┘"],
+        6: ["┌─────────┐", "│  ●   ●  │", "│  ●   ●  │", "│  ●   ●  │", "└─────────┘"],
+    }
+
+    d1 = faces[die1]
+    d2 = faces[die2]
+
+    print("\n")
+    for row1, row2 in zip(d1, d2):
+        print(f"   {row1}     {row2}")
+    print()
+
+def get_special_message(total):
+    messages = {
+        2:  " Snake eyes! The lowest possible roll!",
+        7:  " Lucky 7! The most common roll!",
+        11: " Yo-leven! Almost perfect!",
+        12: " Boxcars! The highest possible roll!"
+    }
+    return messages.get(total, "")
+
+def main():
+    print("=" * 45)
+    print("   DICE ROLLING GAME  ")
+    print("=" * 45)
+
+    roll_count = 0
+    total_sum  = 0
+    best_roll  = 0
+
+    while True:
+        input("\n  Press ENTER to roll the dice...")
+
+        die1, die2 = roll_dice()
+        total = die1 + die2
+        roll_count += 1
+        total_sum  += total
+        best_roll   = max(best_roll, total)
+
+        display_dice(die1, die2)
+
+        print(f"  Die 1: {die1}   |   Die 2: {die2}")
+        print(f"  Total: {total}")
+
+        msg = get_special_message(total)
+        if msg:
+            print(f"\n  {msg}")
+
+        print(f"\n  ── Stats ──────────────────────────")
+        print(f"  Rolls played : {roll_count}")
+        print(f"  Best roll    : {best_roll}")
+        print(f"  Average      : {total_sum / roll_count:.1f}")
+        print(f"  ───────────────────────────────────")
+
+        again = input("\n  Roll again? (y/n): ").strip().lower()
+        if again != 'y':
+            print("\n  Thanks for playing! Goodbye \n")
+            break
+
+if __name__ == "__main__":
+    main()
